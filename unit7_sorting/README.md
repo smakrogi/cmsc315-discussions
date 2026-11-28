@@ -19,12 +19,18 @@ This assignment compares Bubble Sort and Merge Sort.
 4. Analyze performance.
 5. Create a real-world sorting example.
 
-## Discussion Board Reflection
+## Design and Implementation
+The implementation consists of the following functions:
+- **`bubble_sort`**: Implements bubble sort using nested loops. It also counts the number of array element accesses.
+- **`merge_sort`**: Implements merge sort using recursion. It also counts the number of copy operations.
+- **`merge`**: Merges two sorted Python lists named left and right into a roperly sized ordered list lst.
+- **`sort_list`**: Helper function that demonstrates sorting by bubble sort and merge sort.
+- **`main`**: Creates datasets, sorts them using the two methods, compares the results, tests edge cases, and run a simple real-world scenario of price sorting in an online store app.
 
-After completing the programming assignment, add this reflection to your initial discussion post in LEO.
-
-Your reflection should be approximately 150–200 words and address the following questions:
-
-1. What concepts or skills did you learn while completing this assignment?
-2. What challenges did you encounter, and how did you overcome them?
-3. Compare and constrast each sorting algorithm based on efficiency differences, tradeoffs made, and when to each.
+### Edge Cases
+The main function shows how the code handles the following edge cases:
+- Empty list
+- Already sorted list
+- Reverse-sorted list
+- List with duplicate values
+- Single-element list

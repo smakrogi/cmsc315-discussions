@@ -88,7 +88,7 @@ def merge(lst, left, right, num_el, num_copy):
     - Return the merged sorted list.
     - Add meaningful comments.
     """
-    # Merge two sorted Python lists left and right into properly sized ordered list lst.
+    # Merge two sorted Python lists named left and right into a roperly sized ordered list lst.
     # Initialize indices to 0.
     i = j = 0
     # Loop over the left and right lists while the index sum is within the list bounds.
@@ -220,7 +220,7 @@ def main():
     # Sort data using bubble sort and merge sort.
     sort_list(single_element_list)
 
-    ## Real world scenario: online store price sorting
+    ## Real-world scenario: online store price sorting
     print("\n=== Real world scenario: online store price sorting ===")
     price_list = [random.randint(10, 200) for _ in range(25)]
     realistic_price_list = [x + 0.99 for x in price_list]
