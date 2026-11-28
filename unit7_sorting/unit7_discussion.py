@@ -15,7 +15,7 @@ understanding of algorithm efficiency and behavior.
 
 import random
 
-def bubble_sort(lst):
+def bubble_sort(lst, num_access):
     """
     TODO (Student):
     Implement Bubble Sort.
@@ -43,10 +43,11 @@ def bubble_sort(lst):
                 temp = sorted_lst[j+1]
                 sorted_lst[j+1] = sorted_lst[j]
                 sorted_lst[j] = temp
+            num_access[0] += 1
     # Return the sorted list.
-    return sorted_lst
+    return sorted_lst, num_access
 
-def merge_sort(lst):
+def merge_sort(lst, num_copy):
     """
     TODO (Student):
     Implement Merge Sort.
@@ -70,12 +71,12 @@ def merge_sort(lst):
     lst1 = lst[0:mid]           # Copy of first half
     lst2 = lst[mid:n]           # Copy of second half
     # Conquer (solve problem) with recursion.
-    merge_sort(lst1)          # Sort copy of first half
-    merge_sort(lst2)          # Sort copy of second half
+    merge_sort(lst1, num_copy)          # Sort copy of first half
+    merge_sort(lst2, num_copy)          # Sort copy of second half
     # Merge two sub lists in ascending order.
-    merge(lst, lst1, lst2, n)
+    merge(lst, lst1, lst2, n, num_copy)
 
-def merge(lst, left, right, num_el):
+def merge(lst, left, right, num_el, num_copy):
     """
     TODO (Student):
     Implement the merge step used by Merge Sort.
@@ -101,6 +102,7 @@ def merge(lst, left, right, num_el):
         else:
             lst[i+j] = right[j]      # Copy jth element of right as next item of lst.
             j += 1
+        num_copy[0] += 1
 
 def sort_list(lst):
     """Helper function that demonstrates sorting by
@@ -110,16 +112,19 @@ def sort_list(lst):
     lst_copy = lst.copy()
     print("List before sorting:\n", lst)
     # Sort list using bubble sort.
-    bubble_sort(lst)
+    num_access = [0]
+    bubble_sort(lst, num_access)
     sorted_list_bubble = lst
     # Show list sorted by bubble sort.
-    print("Sorted list by bubble sort:\n", sorted_list_bubble)
+    print(f"Sorted list by bubble sort using {num_access[0]} array access operations:\n", sorted_list_bubble)
 
-    # Sort list using merge sort.
-    merge_sort(lst_copy)
+    # Sort list using merge sort.\
+    num_copy = [0]
+    merge_sort(lst_copy, num_copy)
     sorted_list_merge = lst_copy
     # Show list sorted by merge sort.
-    print("Sorted list by merge sort:\n", sorted_list_merge)
+    print(f"Sorted list by merge sort using {num_copy[0]} copy operations:\n", sorted_list_merge)
+
 
     return sorted_list_bubble, sorted_list_merge
 
@@ -141,7 +146,7 @@ def main():
     print("TODO: Create an unsorted dataset and test both sorting algorithms.")
 
     # Generate 20 random integers between 1 and 100 (inclusive)
-    random_list = [random.randint(1, 100) for _ in range(20)]
+    random_list = [random.randint(1, 100) for _ in range(30)]
     # Sort data using bubble sort and merge sort.
     sort_list(random_list)
 
@@ -223,7 +228,7 @@ def main():
     print("Price list of searched item:\n", realistic_price_list)
     print("Sorting prices...")
     # Sort data using bubble sort and merge sort.
-    merge_sort(realistic_price_list)
+    merge_sort(realistic_price_list, num_copy=[0])
     # Show top 10 prices.
     print("Top 10 prices:", realistic_price_list[-11:-1])
     # Show bottom 10 prices.
